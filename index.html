@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT FALZZI - NEON EDITION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --dark-bg: #050505;
+            --gray-panel: rgba(20, 20, 20, 0.9);
+            --neon-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            /* Background bertema teknologi/cyberpunk */
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                              url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Tombol Hamburger Kanan Atas */
+        .header-menu {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .hamburger-btn {
+            background: rgba(0, 242, 255, 0.1);
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 10px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            box-shadow: var(--neon-shadow);
+            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hamburger-btn:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 25px var(--neon-blue);
+        }
+
+        /* Kartu Utama */
+        .card {
+            background: var(--gray-panel);
+            width: 90%;
+            max-width: 400px;
+            padding: 40px 25px;
+            border-radius: 30px;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 35px rgba(0, 242, 255, 0.2);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Foto Profil dengan Tulisan */
+        .profile-box {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 3px solid var(--neon-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+            box-shadow: var(--neon-shadow);
+            overflow: hidden;
+        }
+
+        .profile-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .payment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-payment {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            padding: 18px;
+            border-radius: 15px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-payment:hover {
+            border-color: var(--neon-blue);
+            background: rgba(0, 242, 255, 0.15);
+            transform: scale(1.02);
+            box-shadow: inset 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+
+        .icon-text {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon-text i {
+            font-size: 24px;
+            color: var(--neon-blue);
+        }
+
+        .copy-hint {
+            font-size: 14px;
+            opacity: 0.5;
+        }
+
+        .footer-tag {
+            margin-top: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 5px;
+            color: #444;
+            text-transform: uppercase;
+        }
+
+        /* SweetAlert Custom UI */
+        .swal2-popup {
+            background: #111 !important;
+            border: 2px solid var(--neon-blue) !important;
+            color: #fff !important;
+            border-radius: 20px !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-menu">
+        <button class="hamburger-btn" onclick="contactDev()">
+            HUBUNGI <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="profile-box">
+            <img src="https://ui-avatars.com/api/?name=FALZZ&background=000&color=00f2ff&size=128&font-size=0.3" alt="FALZZI">
+        </div>
+        
+        <h1>PAYMENT FALZZ</h1>
+
+        <div class="payment-list">
+            <div class="btn-payment" onclick="copyNum('085810557220', 'GOPAY')">
+                <div class="icon-text">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>GOPAY</span>
+                </div>
+                <span class="copy-hint">TAP TO COPY</span>
+            </div>
+
+            <div class="btn-payment" onclick="copyNum('085810557220', 'DANA')">
+                <div class="icon-text">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <span>DANA</span>
+                </div>
+                <span class="copy-hint">TAP TO COPY</span>
+            </div>
+
+            <div class="btn-payment" onclick="copyNum('NDAK ADA', 'OVO')">
+                <div class="icon-text">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>OVO</span>
+                </div>
+                <span class="copy-hint">TAP TO COPY</span>
+            </div>
+        </div>
+
+        <div class="footer-tag">BY FALZZ</div>
+    </div>
+
+    <script>
+        // Fungsi Salin Nomor & Alert
+        function copyNum(num, method) {
+            navigator.clipboard.writeText(num).then(() => {
+                Swal.fire({
+                    title: 'SYSTEM SUCCESS',
+                    text: 'Nomor ' + method + ' (' + num + ') Berhasil Disalin',
+                    icon: 'success',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            });
+        }
+
+        // Fungsi Hubungi WhatsApp
+        function contactDev() {
+            Swal.fire({
+                title: 'HUBUNGI PEMILIK?',
+                text: "Kamu akan diarahkan ke WhatsApp Admin",
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonColor: '#00f2ff',
+                cancelButtonColor: '#333',
+                confirmButtonText: 'Lanjutkan',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "https://wa.me/6285810557220";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
